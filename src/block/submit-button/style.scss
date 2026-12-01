@@ -1,0 +1,53 @@
+/**
+* フロントと管理画面両方
+*/
+
+.wp-block-otoiawase-button-group{
+	.myform_submit_button{
+		background-color: var(--myform-bg-color,var(--myform-submit-color));
+		border: solid 1px var(--myform-bg-color,var(--myform-submit-color));
+		// var()を含む宣言は、contrast-color()に未対応のブラウザでも読み飛ばされず文字色が未設定扱いになるため、@supportsで分けて代わりの色を指定する
+		span{
+			color: var(--myform-submit-text-color);
+			@supports (color: contrast-color(red)){
+				color: contrast-color(var(--myform-bg-color,var(--myform-submit-color)));
+			}
+		}
+		@media (hover: hover) and (pointer: fine){
+			&:hover{
+				background-color: var(--myform-submit-hover-color,#ffffff);
+				span{
+					color: var(--myform-bg-color,var(--myform-submit-color));
+					@supports (color: contrast-color(red)){
+						color: contrast-color(var(--myform-submit-hover-color,#ffffff));
+					}
+				}
+			}
+		}
+	}
+}
+
+.wp-block-otoiawase-submit-button{
+	display: block;
+	background-color: var(--myform-bg-color,var(--myform-submit-color));
+	border: solid 1px var(--myform-bg-color,var(--myform-submit-color));
+	span{
+		color: var(--myform-submit-text-color);
+		@supports (color: contrast-color(red)){
+			color: contrast-color(var(--myform-bg-color,var(--myform-submit-color)));
+		}
+	}
+	@media (hover: hover) and (pointer: fine){
+		cursor: pointer;
+		&:hover{
+			background-color: var(--myform-submit-hover-color,#ffffff);
+			span{
+				color: var(--myform-bg-color,var(--myform-submit-color))
+			}
+		}
+	}
+
+	&:disabled{
+		opacity: 0.4;
+	}
+}

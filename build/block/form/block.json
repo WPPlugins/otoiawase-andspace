@@ -1,0 +1,45 @@
+{
+  "apiVersion": 3,
+  "name": "otoiawase/form",
+  "title": "Form",
+  "textdomain": "otoiawase-andspace",
+  "category": "widgets",
+  "attributes": {
+    "confirmMode": {
+      "type": "string",
+      "default": "none"
+    },
+    "thanksPageId": {
+      "type": "number"
+    },
+    "honeypot": {
+      "type": "boolean"
+    },
+    "captcha": {
+      "type": "boolean"
+    },
+    "akismet": {
+      "type": "boolean"
+    },
+    "is_savepost": {
+      "type": "boolean"
+    }
+  },
+  "providesContext": {
+    "otoiawase/confirmMode": "confirmMode",
+    "otoiawase/captcha": "captcha"
+  },
+  "supports": {
+    "html": false,
+    "inserter": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "editorStyle": "file:./index.css",
+  "render": "file:./render.php"
+}

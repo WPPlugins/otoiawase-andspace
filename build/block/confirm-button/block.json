@@ -1,0 +1,35 @@
+{
+  "apiVersion": 3,
+  "name": "otoiawase/confirm-button",
+  "title": "Confirm Button",
+  "textdomain": "otoiawase-andspace",
+  "category": "widgets",
+  "parent": [
+    "otoiawase/button-group"
+  ],
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "Review your entries"
+    }
+  },
+  "usesContext": [
+    "otoiawase/confirmMode"
+  ],
+  "supports": {
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

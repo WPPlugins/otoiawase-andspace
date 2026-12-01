@@ -1,0 +1,55 @@
+/**
+* フロントと管理画面両方
+*/
+
+// var()を含む宣言は、contrast-color()に未対応のブラウザでも読み飛ばされず文字色が未設定扱いになるため、@supportsで分けて代わりの色を指定する
+.wp-block-otoiawase-button-group{
+	.myform_back_button{
+		display: none;
+		background-color: var(--myform-bg-color,var(--myform-back-color));
+		border: solid 1px var(--myform-bg-color,var(--myform-back-color));
+		span{
+			color: var(--myform-back-text-color);
+			@supports (color: contrast-color(red)){
+				color: contrast-color(var(--myform-bg-color,var(--myform-back-color)));
+			}
+		}
+		@media (hover: hover) and (pointer: fine){
+			&:hover{
+				background-color: var(--myform-back-hover-color,#ffffff);
+
+				span{
+					color: var(--myform-back-text-color);
+					@supports (color: contrast-color(red)){
+						color: contrast-color(var(--myform-back-hover-color,#ffffff));
+					}
+				}
+			}
+		}
+	}
+}
+
+.wp-block-otoiawase-back-button{
+	display: block;
+	background-color: var(--myform-bg-color,var(--myform-back-color));
+	border: solid 1px var(--myform-bg-color,var(--myform-back-color));
+	span{
+		color: var(--myform-back-text-color);
+		@supports (color: contrast-color(red)){
+			color: contrast-color(var(--myform-bg-color,var(--myform-back-color)));
+		}
+	}
+	@media (hover: hover) and (pointer: fine){
+
+		&:hover{
+			cursor: pointer;
+			background-color: var(--myform-back-hover-color,#ffffff);
+			span{
+				color: var(--myform-back-text-color);
+				@supports (color: contrast-color(red)){
+					color: contrast-color(var(--myform-back-hover-color,#ffffff));
+				}
+			}
+		}
+	}
+}

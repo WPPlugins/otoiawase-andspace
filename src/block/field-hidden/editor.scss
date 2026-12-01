@@ -1,0 +1,12 @@
+/**
+* エディタ画面のみ（フロントは非表示フィールドなので見た目なし）
+*/
+
+.wp-block-otoiawase-field-hidden {
+	padding: 8px 12px;
+	border: 1px dashed #999;
+	border-radius: 4px;
+	background: #f0f0f0;
+	color: #666;
+	font-size: 12px;
+}

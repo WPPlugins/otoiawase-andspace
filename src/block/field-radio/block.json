@@ -1,0 +1,34 @@
+{
+  "apiVersion": 3,
+  "name": "otoiawase/field-radio",
+  "title": "Radio Buttons",
+  "textdomain": "otoiawase-andspace",
+  "category": "widgets",
+  "parent": ["otoiawase/form"],
+  "attributes": {
+    "label": { "type": "string", "default": "" },
+    "name": { "type": "string", "default": "" },
+    "defaultValue": {"type": "number", "default": 1},
+    "radioitem": {
+      "type": "array",
+      "default": ["0"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" }
+        }
+      }
+    },
+    "required": { "type": "boolean", "default": false },
+    "optional": { "type": "boolean", "default": false }
+  },
+  "supports": {
+    "spacing": { "margin": true, "padding": true },
+    "typography": { "fontSize": true },
+    "color": { "text": true, "background": true }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

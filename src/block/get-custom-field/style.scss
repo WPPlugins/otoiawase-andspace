@@ -1,0 +1,14 @@
+/**
+* フロントと管理画面両方
+*/
+
+.wp-block-otoiawase-get-custom-field {
+	display: flex;
+	gap:var(--myform-row-gap,30px);
+	align-items: center;
+}
+
+.myform_getfield_wrap{
+	flex: 1 0;
+	font-size: var(--myform-input-textsize,16px);
+}

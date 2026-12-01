@@ -1,0 +1,59 @@
+{
+  "apiVersion": 3,
+  "name": "otoiawase/field-checkbox",
+  "title": "Checkboxes",
+  "textdomain": "otoiawase-andspace",
+  "category": "widgets",
+  "parent": [
+    "otoiawase/form"
+  ],
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "checkitem": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "optional": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

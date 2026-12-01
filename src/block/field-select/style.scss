@@ -1,0 +1,28 @@
+/**
+* フロントと管理画面両方
+*/
+
+.wp-block-otoiawase-field-select {
+	display: flex;
+	gap:var(--myform-row-gap,30px);
+	align-items: center;
+
+
+}
+
+.myform_select_wrap{
+	position: relative;
+	flex: 1;
+	background-image: var(--myform-select-icon-path);
+
+	select{
+		width: 100%;
+		font-size: var(--myform-input-textsize);
+		// 枠線が無いと背景(#fafafa)と白地の差がほぼ無く、入力欄の範囲がわからないため、他の入力欄と同じ枠線を付ける
+		border: solid 1px var(--myform-field-border-color);
+		padding: 10px 1em;
+		line-height: 1.5;
+		background-color: var(--myform-select-bg,#fafafa);
+		border-radius: var(--myform-field-radius);
+	}
+}

@@ -1,0 +1,29 @@
+/**
+* フロントと管理画面両方
+*/
+
+.wp-block-otoiawase-field-textarea {
+	display: flex;
+	gap:var(--myform-row-gap,30px);
+	align-items: flex-start;
+	.myform_inputarea_wrap{
+		flex: 1;
+	}
+	textarea{
+		box-sizing: border-box;
+		font-size: var(--myform-input-textsize,16px);
+		padding: 10px 1em;
+		background-color: var(--myform-field-background-color);
+		border-radius: var(--myform-field-radius);
+		line-height: 1.5;
+		width: 100%;
+		display: block;
+		border:solid 1px var(--myform-field-border-color);
+		outline: none;
+		min-height: var(--myform-field-texarea-height);
+		field-sizing: content;
+		&:focus{
+			border:solid 2px var(--myform-field-focus-outline);
+		}
+	}
+}

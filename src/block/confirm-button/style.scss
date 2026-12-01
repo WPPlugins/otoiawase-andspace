@@ -1,0 +1,60 @@
+/**
+* フロントと管理画面両方
+*/
+
+
+//管理画面でのボタン
+.wp-block-otoiawase-confirm-button{
+	display: block;
+	background-color: var(--myform-bg-color,var(--myform-confirm-color));
+	border: solid 1px var(--myform-bg-color,var(--myform-confirm-color));
+	// var()を含む宣言は、contrast-color()に未対応のブラウザでも読み飛ばされず文字色が未設定扱いになるため、@supportsで分けて代わりの色を指定する
+	span{
+		color: var(--myform-confirm-text-color);
+		@supports (color: contrast-color(red)){
+			color: contrast-color(var(--myform-bg-color,var(--myform-confirm-color)));
+		}
+	}
+	@media (hover: hover) and (pointer: fine){
+
+		&:hover{
+			cursor: pointer;
+			background-color: var(--myform-confirm-hover-color,#ffffff);
+			span{
+				color: var(--myform-bg-color,var(--myform-confirm-color))
+			}
+		}
+	}
+}
+
+
+//フロントに出てくるボタン
+.wp-block-otoiawase-button-group{
+	.myform_confirm_button{
+
+		display: block;
+		background-color: var(--myform-bg-color,var(--myform-confirm-color));
+		border: solid 1px var(--myform-bg-color,var(--myform-confirm-color));
+		span{
+			color: var(--myform-confirm-text-color);
+			@supports (color: contrast-color(red)){
+				color: contrast-color(var(--myform-bg-color,var(--myform-confirm-color)));
+			}
+		}
+
+		@media (hover: hover) and (pointer: fine){
+			cursor: pointer;
+			&:hover{
+				background-color: var(--myform-confirm-hover-color,#ffffff);
+				span{
+					color: var(--myform-bg-color,var(--myform-confirm-color))
+				}
+			}
+		}
+
+		&:disabled{
+			pointer-events: none;
+			opacity: 0.4;
+		}
+	}
+}

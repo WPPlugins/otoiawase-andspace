@@ -1,0 +1,20 @@
+{
+  "apiVersion": 3,
+  "name": "otoiawase/form-embed",
+  "title": "Form Embed",
+  "description": "Displays a form created under \"Forms\".",
+  "keywords": ["contact", "shortcode"],
+  "textdomain": "otoiawase-andspace",
+  "category": "widgets",
+  "icon": "email-alt2",
+  "attributes": {
+    "formId": { "type": "number" }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"],
+    "spacing": { "margin": true }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

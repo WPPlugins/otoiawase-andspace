@@ -1,0 +1,17 @@
+
+.myform-form{
+	.block-editor-block-list__layout{
+		max-width: var(--myform-max-width);
+		margin-inline: auto;
+
+		.block-list-appender{
+			margin-top: 20px;
+			padding-top: 20px;
+			border-top: 1px dashed #ccc;
+		}
+	}
+}
+
+.components-toggle-control__label{
+	font-size: 12px;
+}

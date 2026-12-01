@@ -1,0 +1,169 @@
+/**
+* フロントと管理画面両方
+*/
+
+.wp-block-otoiawase-field-file {
+	display: flex;
+	gap:var(--myform-row-gap,30px);
+	align-items: flex-start;
+
+	.myform_inputfile_wrap{
+		flex: 1 0;
+		min-width: 0; // 長いファイル名で横にはみ出さないように
+	}
+
+	.myform_upload_area{
+		position: relative;
+		box-sizing: border-box;
+		font-size: var(--myform-input-textsize,16px);
+		padding: 10px 1em;
+		background-color: var(--myform-field-background-color);
+		border-radius: var(--myform-field-radius);
+		line-height: 1.5;
+		border:dashed 1px var(--myform-field-border-color);
+		&:focus-within{
+			border:solid 2px var(--myform-field-focus-outline);
+		}
+		// ファイルをドラッグして欄の上にある間（view.jsで付ける）
+		&.is-dragover{
+			background-color: var(--myform-file-dragover-background-color);
+			border-color: var(--myform-field-focus-outline);
+		}
+	}
+
+	// 透明にして欄全体に重ね、欄のどこをクリック・ドロップしてもファイルを受け取れるようにする。
+	// display:noneにすると、フォーカスできずエラー時に移動できないうえ、ドロップしたファイルをブラウザが開いてしまう
+	input[type="file"]{
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+		&:disabled{
+			cursor: default;
+		}
+	}
+
+	.myform_upload_text{
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5em 1em;
+		margin: 0;
+	}
+
+	.myform_upload_button{
+		padding: 0.25em 1em;
+		border: solid 1px var(--myform-field-border-color);
+		border-radius: var(--myform-field-radius);
+	}
+
+	// 選んだファイルの一覧（view.jsで追加）
+	.myform_file_list{
+		margin: 0;
+		margin-block-start: 0.5em;
+		padding-inline-start: 1.25em;
+		font-size: var(--myform-input-textsize,16px);
+		overflow-wrap: anywhere; // 長いファイル名で横にはみ出さないように
+	}
+
+	.myform_file_note{
+		margin: 0;
+		margin-block-start: 0.5em;
+		font-size: var(--myform-label-status-size);
+		color: var(--myform-label-optional-color);
+	}
+}
+
+// 選んだファイルのプレビュー（view.jsでフォームの外側に追加するため、ブロックのクラスの外に書く）
+.myform_file_preview{
+	box-sizing: border-box;
+	width: min(100% - 2em, 960px);
+	max-width: none;
+	// 画像・PDFなどを欄の高さに合わせて縮められるよう、高さを決めておく
+	height: calc(100dvh - 2em);
+	max-height: none;
+	// 背景のクリックで閉じる判定（view.js）のため、余白は付けずに中身で埋める
+	padding: 0;
+	border: none;
+	border-radius: var(--myform-field-radius);
+	background-color: var(--myform-field-background-color);
+	font-size: var(--myform-input-textsize,16px);
+	line-height: 1.5;
+
+	// dialogは閉じている間display:noneのため、開いている間だけ指定する
+	&[open]{
+		display: flex;
+		flex-direction: column;
+	}
+
+	// 音声はプレーヤーだけなので、中身の高さに合わせる
+	&:has(audio){
+		height: auto;
+	}
+
+	&::backdrop{
+		background-color: rgb(0 0 0 / 60%);
+	}
+}
+
+.myform_file_preview_header{
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	padding: 10px 1em;
+	border-block-end: solid 1px var(--myform-field-border-color);
+}
+
+.myform_file_preview_title{
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	font-weight: var(--myform-label-weight);
+	overflow-wrap: anywhere; // 長いファイル名で横にはみ出さないように
+}
+
+.myform_file_preview_close{
+	flex-shrink: 0;
+	padding: 0.25em 1em;
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: solid 1px var(--myform-field-border-color);
+	border-radius: var(--myform-field-radius);
+	cursor: pointer;
+	&:focus-visible{
+		outline: solid 2px var(--myform-field-focus-outline);
+		outline-offset: 2px;
+	}
+}
+
+.myform_file_preview_body{
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 1em;
+	overflow: auto;
+	overscroll-behavior: contain; // 中身をスクロールし終えても、後ろのページまでスクロールしないように
+
+	img,
+	video{
+		display: block;
+		max-width: 100%;
+		max-height: 100%;
+	}
+
+	audio{
+		width: 100%;
+	}
+
+	iframe{
+		width: 100%;
+		height: 100%;
+		border: none;
+	}
+}

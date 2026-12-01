@@ -1,0 +1,37 @@
+/**
+* フロントと管理画面両方
+*/
+
+.wp-block-otoiawase-field-checkbox{
+	display: flex;
+	gap:var(--myform-row-gap,30px);
+	align-items: center;
+
+
+	.myform_inputcheckbox_wrap{
+		display: flex;
+		gap: var(--myfom-radio-column-gap) var(--myfom-radio-row-gap);
+		flex-wrap: wrap;
+	}
+
+	input[type="checkbox"]{
+		border: none;
+		&:focus-visible{
+			outline: 2px solid var(--myform-field-focus-outline);
+			outline-offset: 2px;
+		}
+	}
+
+	.myform_inputcheckbox_label{
+		cursor: pointer;
+		&:has(input[value=""]){
+			display: none;
+		}
+	}
+
+
+	.checkbox_itemname{
+		font-size: var(--myform-label-size);
+		font-weight: var(--myform-label-weight);
+	}
+}

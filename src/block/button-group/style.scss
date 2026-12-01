@@ -1,0 +1,62 @@
+/**
+* フロントと管理画面両方
+*/
+
+
+.myform_button_group,
+.wp-block-otoiawase-button-group{
+	display: flex;
+	gap: var(--myform-button-gap, 30px);
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin-block-start: var(--myform-button-gap, 30px);
+
+	@media screen and (768px < width){
+
+		flex-direction: row;
+	}
+
+	.block-editor-block-list__layout{
+		display: flex;
+		gap: var(--myform-button-gap, 30px);
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		@media screen and (768px < width){
+			flex-direction: row-reverse;
+		}
+	}
+
+
+	button{
+		cursor: pointer;
+		position: relative;
+		display: block;
+		max-width: var(--myform-button-width);
+		border-radius: var(--myform-button-radius);
+		padding-block: var(--myform-button-paddingblock);
+		padding-inline: var(--myform-button-paddinginline);
+		transition: color var(--myform-transition-duration),opacity var(--myform-transition-duration),background-color var(--myform-transition-duration);
+		span{
+			font-size: var(--myform-button-size,1rem);
+			font-weight: var(--myform-button-weight,500);
+		}
+	}
+}
+
+// エディタ(span)・フロント(button直下テキスト)どちらでも効くよう button 自体の color に設定
+.myform_submit_button,
+.myform_confirm_button,
+.myform_back_button{
+	transition: color var(--myform-transition-duration),opacity var(--myform-transition-duration),background-color var(--myform-transition-duration);
+	:disabled{
+		pointer-events: none;
+	}
+}
+
+// Turnstileのウィジェット（iframe）をボタンと同じく中央に揃える
+.otoiawase-captcha{
+	display: flex;
+	justify-content: center;
+}

@@ -1,0 +1,18 @@
+{
+  "apiVersion": 3,
+  "name": "otoiawase/field-hidden",
+  "title": "Hidden Field",
+  "textdomain": "otoiawase-andspace",
+  "category": "widgets",
+  "parent": ["otoiawase/form"],
+  "attributes": {
+    "name": { "type": "string", "default": "" },
+    "value": { "type": "string", "default": "" }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "render": "file:./render.php"
+}

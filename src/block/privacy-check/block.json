@@ -1,0 +1,20 @@
+{
+  "apiVersion": 3,
+  "name": "otoiawase/privacy-check",
+  "title": "Privacy Policy Consent",
+  "textdomain": "otoiawase-andspace",
+  "category": "widgets",
+  "parent": ["otoiawase/form"],
+  "attributes": {
+    "label": { "type": "string", "default": "I agree to the privacy policy" },
+    "name": { "type": "string", "default": "privacy-check" }
+  },
+  "supports": {
+    "spacing": { "margin": true, "padding": true },
+    "typography": { "fontSize": true },
+    "color": { "text": true, "background": true }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

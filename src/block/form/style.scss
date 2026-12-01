@@ -1,0 +1,190 @@
+// フロントでは最大幅をフォームの外側の.myform_size_containerで指定するため、変数はコンテナでも定義する（エディタにはコンテナが無い）
+.myform_size_container,
+.myform-form{
+	--myform-required-color: #d63638;
+	--myform-label-optional-color: #767676; // 白背景でコントラスト比4.5:1以上（WCAG AA）
+	--myform-placeholder-color:#989898;
+	--myform-field-border-color:#949494;
+	--myform-field-focus-outline:#0066cc;
+	--myform-field-background-color: #ffffff;
+	--myform-file-dragover-background-color: #e5f0fa; // ファイル添付の欄にファイルをドラッグしている間
+	--myform-field-padding:5px 1em;
+	--myform-field-radius: 6px;
+	--myform-label-size: 1rem;
+	--myform-input-textsize:1rem;
+	--myform-label-status-size: 0.85rem;
+	--myform-label-weight: 500;
+	--myform-max-width:800px;
+	--myform-column-gap: 40px;
+	--myform-row-gap: 30px;
+	--myform-label-width:35%;
+	--myform-field-label-spacing:5px;
+	--myfom-radio-row-gap: 15px;
+	--myfom-radio-column-gap: 15px;
+	--myform-button-gap:30px;
+	--myform-field-texarea-height : 8lh;
+	--myform-button-width:300px;
+	--myform-button-radius:10px;
+	--myform-button-paddingblock:15px;
+	--myform-button-paddinginline:30px;
+	--myform-button-border:none;
+	--myform-button-size: 1rem;
+	--myform-button-weight :500;
+	--myform-transition-duration :0.3s;
+	// 文字色・ホバー時の文字色（ボタンの色）と白背景の組み合わせで、コントラスト比4.5:1以上（WCAG AA）
+	--myform-confirm-color: #0066cc;
+	--myform-back-color: #e9ecef;
+	--myform-submit-color: #0066cc;
+	--myform-confirm-hover-color: #ffffff;
+	--myform-back-hover-color: #ffffff;
+	--myform-submit-hover-color: #ffffff;
+	// contrast-color()に未対応のブラウザで使うボタンの文字色
+	--myform-confirm-text-color: #ffffff;
+	--myform-submit-text-color: #ffffff;
+	--myform-back-text-color: #1e1e1e;
+}
+
+.myform_size_container{
+	max-width: var(--myform-max-width);
+	margin-inline: auto;
+}
+
+.myform-form{
+
+	.field-label{
+		display: flex;
+		gap: var(--myform-field-label-spacing,5px);
+		font-size: var(--myform-label-size);
+		font-weight: var(--myform-label-weight);
+		align-items: center;
+		@media screen and (768px < width){
+			width: var(--myform-label-width);
+		}
+
+		span{
+			&:not(.status){
+				flex: 1;
+			}
+		}
+	}
+
+	.myform_block_row{
+		&:has(.error_message){
+			.field-label{
+				@media screen and (768px < width){
+					padding-block-end: 1.8em;
+				}
+			}
+		}
+	}
+
+	.myform_inputtext_wrap{
+		flex: 1 0;
+	}
+
+
+	.status{
+		font-size: var(--myform-label-status-size);
+		width: fit-content;
+		&.required {
+			// 必須
+    	color: var(--myform-required-color);
+  	}
+		&.optional{
+			// 任意
+			color:var(--myform-label-optional-color);
+		}
+	}
+
+
+	.error_message{
+		color: var(--myform-required-color);
+		font-size: var(--myform-label-size);
+		font-weight: var(--myform-label-weight);
+		line-height: 1.5;
+		margin: 0;
+		margin-block-start: 0.5em;
+	}
+
+	.myform_confirm_value{
+		display: none;
+		font-size: var(--myform-input-textsize);
+		white-space: pre-wrap;
+	}
+
+	// 確認画面の先頭の案内文（view.jsで追加）
+	.myform_confirm_message{
+		display: none;
+		margin: 0;
+		margin-block-end: var(--myform-column-gap);
+		font-size: var(--myform-label-size);
+	}
+
+	&[data-confirm-mode="confirm"]{
+		.myform_submit_button,
+		.myform_back_button{
+			display: none;
+		}
+
+		&.is-confirm-step{
+
+			.status{
+				display: none;
+			}
+			.myform_confirm_button{
+				display: none;
+			}
+			.myform_submit_button,
+			.myform_back_button{
+				display: block;
+			}
+
+			.myform_inputtext_wrap,
+			.myform_inputarea_wrap,
+			.myform_inputfile_wrap,
+			.myform_inputcheckbox_wrap,
+			.myform_inputradio_wrap,
+			.myform_select_wrap,
+			.myform_getfield_wrap,
+			.myform_custom_wrap{
+				display: none;
+			}
+
+
+			.myform_confirm_value,
+			.myform_confirm_message{
+				display: block;
+			}
+
+			.wp-block-otoiawase-privacy-check{
+				display: none;
+			}
+		}
+	}
+}
+
+.myform_block_row{
+	+ .myform_block_row{
+		margin-block-start: var(--myform-column-gap);
+	}
+}
+
+.myform_complete_message{
+	margin-inline: auto;
+}
+
+// 読み上げ用にJSでフォーカスを移すだけなので、フォーカス枠は出さない
+.myform_complete_message,
+.myform_confirm_message,
+.error_message{
+	&:focus{
+		outline: none;
+	}
+}
+
+.otoiawase-honeypot{
+	opacity: 0;
+	visibility: hidden;
+	position: absolute;
+	left: -9999px;
+}

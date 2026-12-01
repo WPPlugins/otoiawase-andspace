@@ -1,0 +1,35 @@
+/**
+* フロントと管理画面両方
+*/
+
+.wp-block-otoiawase-field-radio{
+	display: flex;
+	gap:var(--myform-row-gap,30px);
+	align-items: center;
+
+	.myform_inputradio_wrap{
+		display: flex;
+		gap: var(--myfom-radio-column-gap) var(--myfom-radio-row-gap);
+		flex-wrap: wrap;
+	}
+
+	input[type="radio"]{
+		border: none;
+		&:focus-visible{
+			outline: 2px solid var(--myform-field-focus-outline);
+			outline-offset: 2px;
+		}
+	}
+
+
+	.myform_inputradio_label{
+		cursor: pointer;
+		&:has(input[value=""]){
+			display: none;
+		}
+	}
+	.radio_itemname{
+		font-size: var(--myform-label-size);
+		font-weight: var(--myform-label-weight);
+	}
+}
